@@ -59,6 +59,8 @@ def main() -> None:
     with open(output_path, "r", encoding="utf-8") as f:
         content = f.read()
     assert content == ENTRY + "\n", "output differs from ENTRY"
+    assert ENTRY.startswith("\u2605"), "entry must start with one star"
+    assert ENTRY.endswith("swallowed."), "entry must end with 'swallowed.'"
     text = content.rstrip("\n")
     assert text.count("\n") == 0, "entry must be exactly one line"
     assert 1 <= len(text) <= 200, "entry must be 1-200 characters"
